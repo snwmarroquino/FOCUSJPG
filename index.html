@@ -1,0 +1,86 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Efeito Focus</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      font-family: 'Montserrat', sans-serif, system-ui;
+      overflow: hidden;
+    }
+
+    .container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden; /* Evita barras de rolagem ao dar zoom na imagem */
+    }
+
+    /* Imagem de Fundo */
+    .bg-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      /* Troque pelo caminho/nome correto da sua imagem */
+      background-image: url('pawel-czerwinski-sHgt2-bgLmI-unsplash.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: blur(12px); /* Começa desfocado */
+      transform: scale(1); /* Tamanho normal */
+      transition: filter 0.6s ease, transform 0.6s ease; /* Transição suave para o foco e zoom */
+      z-index: 1;
+    }
+
+    /* Palavra Central */
+    .focus-text {
+      position: relative;
+      z-index: 2;
+      font-size: 6rem;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 6px;
+      cursor: pointer;
+      filter: blur(0px); /* Começa focada */
+      transition: filter 0.6s ease;
+      user-select: none;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Ao passar o mouse na palavra: */
+    /* 1. O fundo foca (blur a 0) e dá um leve zoom (scale 1.08) */
+    .container:has(.focus-text:hover) .bg-image {
+      filter: blur(0px);
+      transform: scale(1.08); /* Ajuste o valor se quiser mais ou menos zoom */
+    }
+
+    /* 2. A palavra fica desfocada */
+    .focus-text:hover {
+      filter: blur(8px);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="bg-image"></div>
+    <h1 class="focus-text">FOCUS</h1>
+  </div>
+
+</body>
+</html>-=90
